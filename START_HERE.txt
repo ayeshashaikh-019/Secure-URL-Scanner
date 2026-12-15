@@ -1,0 +1,34 @@
+SECURE URL SCANNER - QUICK START
+
+1. Extract this ZIP file.
+2. Open the extracted secure-url-scanner folder in Visual Studio Code.
+3. Make sure Docker Desktop is installed and running.
+4. In the VS Code terminal run:
+
+   Windows PowerShell:
+   Copy-Item .env.example .env
+
+   macOS/Linux:
+   cp .env.example .env
+
+5. Open .env and replace the default database password, DATABASE_URL password,
+   SECRET_KEY, and ADMIN_PASSWORD before using this outside a local demo.
+6. Start all services:
+
+   docker compose up --build
+
+7. Open the web application:
+   http://localhost:5173
+
+8. Register a normal user account to start scanning. Use the administrator
+   email/password set in .env to open the Admin overview.
+
+API documentation:
+http://localhost:8000/docs
+
+Full setup, optional VirusTotal configuration, testing and security notes:
+README.md
+
+IMPORTANT: A low phishing-risk score does not guarantee that a site is safe.
+Only scan websites you are authorized to assess. The default build checks only
+public HTTP/HTTPS targets on ports 80 and 443.

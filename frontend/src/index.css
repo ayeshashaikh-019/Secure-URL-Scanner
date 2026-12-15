@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17231f; background: #f6f8f5; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+::selection { background: #d4f2df; color: #174a3a; }
+
+@layer components {
+  .panel { @apply rounded-2xl border border-line bg-white shadow-sm; }
+  .field-wrap { @apply flex items-center gap-3 rounded-xl border border-line bg-paper px-3.5 py-3 text-muted transition focus-within:border-emerald-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-emerald-50; }
+  .field-wrap input { @apply min-w-0 flex-1 bg-transparent text-sm font-medium text-ink outline-none placeholder:text-slate-400; }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#103d30] disabled:hover:bg-forest; }
+  .btn-scan { @apply inline-flex items-center gap-2 rounded-xl bg-lime px-5 py-3 text-sm font-extrabold text-forest transition hover:bg-[#baf0c8] disabled:opacity-60; }
+  .btn-outline { @apply inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-xs font-bold text-ink transition hover:border-emerald-300 hover:bg-mint/50; }
+  .icon-btn { @apply grid h-9 w-9 place-items-center rounded-xl border border-line bg-white text-muted transition hover:border-emerald-200 hover:bg-mint/60 hover:text-forest; }
+  .nav-item { @apply flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-xs font-bold text-muted transition hover:bg-white hover:text-ink lg:w-full; }
+  .nav-active { @apply bg-forest text-white shadow-sm hover:bg-forest hover:text-white; }
+}
+.eyebrow { color: #287657; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .17em; }
+.section-title { margin-top: 7px; font-size: 26px; font-weight: 900; letter-spacing: -.04em; line-height: 1.2; color: #17231f; }
+.section-subtitle { margin-top: 6px; font-size: 13px; line-height: 1.6; color: #66736c; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
